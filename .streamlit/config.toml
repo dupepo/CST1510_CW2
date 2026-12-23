@@ -1,13 +1,21 @@
 [theme]
 base = "light"
-primaryColor = "#4A91A0"
-backgroundColor = "#F7FAF8"
-secondaryBackgroundColor = "#EAF2ED"
-textColor = "#34564D"
+
+# Main colours
+primaryColor = "#2563EB"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F6FA"
+textColor = "#1F2937"
+
+# Typography
 font = "sans-serif"
 headingFont = "sans-serif"
 codeFont = "monospace"
-borderColor = "#D7E5DD"
+
+# Borders
+borderColor = "#E5E7EB"
 showWidgetBorder = true
 showSidebarBorder = true
-linkColor = "#4A91A0"
+
+# Links
+linkColor = "#2563EB"
