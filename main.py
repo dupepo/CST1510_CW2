@@ -11,13 +11,55 @@ from app_model.schema import create_user_table
 from app_model.session import init_session, log_in, log_out
 from app_model.users import get_user, login_user, register_user
 
-st.set_page_config(page_title="CST1510 Data App", layout="wide")
+st.set_page_config(page_title="QUAKEtracker", layout="centered")
 init_session()
 
 conn = connect_database()
 create_user_table(conn)
 
-st.title("CST1510 Data App")
+st.title("QUAKEtracker")
+st.write("Explore earthquake data, analyse activity and discover insights using our data dashboard.")
+
+# Explore the app
+st.subheader("Explore QUAKEtracker")
+
+col1, col2 = st.columns(2)
+
+with col1:
+    with st.container(border=True):
+        st.page_link(
+            "pages/1_Data.py",
+            label="Earthquake Data",
+            icon=":material/database:"
+        )
+        st.caption("Browse, search and sort earthquake records.")
+
+    with st.container(border=True):
+        st.page_link(
+            "pages/2_Dashboard.py",
+            label="Dashboard",
+            icon=":material/monitoring:"
+        )
+        st.caption("Explore earthquake statistics and trends.")
+
+with col2:
+    with st.container(border=True):
+        st.page_link(
+            "pages/3_Manage.py",
+            label="Manage Data",
+            icon=":material/settings:"
+        )
+        st.caption("Add, edit and delete earthquake records.")
+
+    with st.container(border=True):
+        st.page_link(
+            "pages/4_Ask_AI.py",
+            label="Ask Earthy",
+            icon=":material/chat:"
+        )
+        st.caption("Ask AI questions about earthquake activity.")
+
+st.divider()
 
 if st.session_state["logged_in"]:
     st.success(f"You are logged in as {st.session_state['username']}.")
@@ -32,7 +74,7 @@ else:
         with st.form("login_form"):
             username = st.text_input("Username")
             password = st.text_input("Password", type="password")
-            submitted = st.form_submit_button("Log in")
+            submitted = st.form_submit_button("Log in", use_container_width=True)
         if submitted:
             ok, message = login_user(conn, username, password)
             if ok:
@@ -47,7 +89,7 @@ else:
             new_name = st.text_input("Choose a username")
             new_password = st.text_input("Choose a password (8+ characters)", type="password")
             confirm = st.text_input("Confirm password", type="password")
-            registered = st.form_submit_button("Register")
+            registered = st.form_submit_button("Register", use_container_width=True)
         if registered:
             if new_password != confirm:
                 st.error("The two passwords do not match.")

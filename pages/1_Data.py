@@ -12,6 +12,7 @@ st.set_page_config(page_title="Data", layout="wide")
 require_login()
 
 st.title("Data")
+st.caption("Browse, search and sort earthquake records.")
 conn = connect_database()
 
 try:
@@ -33,5 +34,5 @@ largest_first = st.checkbox("Largest first", value=True)
 df = df.sort_values(sort_column, ascending=not largest_first)
 
 st.caption(f"Showing {len(df)} of {count_records(conn)} rows")
-st.dataframe(df, hide_index=True)
+st.dataframe(df, hide_index=True, use_container_width=True, height=450)
 conn.close()

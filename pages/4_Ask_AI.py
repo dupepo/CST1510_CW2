@@ -26,7 +26,8 @@ def find_api_key():
         return None
 
 
-st.title("Ask AI about your data")
+st.title("Chat with Earthy!")
+st.caption("Your earthquake data assistant.")
 st.caption(f"Provider: {AI_PROVIDER}")
 
 api_key = find_api_key()

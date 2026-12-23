@@ -12,7 +12,8 @@ from app_model.session import require_login
 st.set_page_config(page_title="Manage", layout="wide")
 require_login()
 
-st.title("Manage the data")
+st.title("Manage data")
+st.caption("Add, edit and delete earthquake records.")
 conn = connect_database()
 
 df = get_all_records(conn)
@@ -33,9 +34,10 @@ with add_tab:
                 values[column] = st.number_input(column, value=0.0)
             else:
                 values[column] = st.text_input(column)
-        if st.form_submit_button("Add row"):
+        if st.form_submit_button("Add Record", type="primary", use_container_width=True):
             add_record(conn, values)
-            st.success("Row added.")
+            st.success("Record added successfully!")
+            st.rerun()
 
 with edit_tab:
     row_id = st.number_input("row_id (shown on the Data page)", min_value=1, step=1, key="edit_id")
@@ -44,19 +46,21 @@ with edit_tab:
         new_value = st.number_input("New value", value=0.0, key="edit_number")
     else:
         new_value = st.text_input("New value", key="edit_text")
-    if st.button("Save change"):
+    if st.button("Save Changes", type="primary", use_container_width=True):
         if update_record(conn, int(row_id), column, new_value):
-            st.success("Updated.")
+            st.success("Record updated successfully!")
+            st.rerun()
         else:
-            st.error("No row has that id.")
+            st.error("No record found with that ID.")
 
 with delete_tab:
     delete_id = st.number_input("row_id of the row to delete", min_value=1, step=1, key="delete_id")
     sure = st.checkbox("Yes, delete it for good")
-    if st.button("Delete row", disabled=not sure):
+    if st.button("Delete Record", type="primary", use_container_width=True, disabled=not sure):
         if delete_record(conn, int(delete_id)):
-            st.success("Deleted.")
+            st.success("Record deleted successfully!")
+            st.rerun()
         else:
-            st.error("No row has that id.")
+            st.error("No record found with that ID.")
 
 conn.close()
