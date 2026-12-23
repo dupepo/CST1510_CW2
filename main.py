@@ -10,12 +10,26 @@ from app_model.db import connect_database
 from app_model.schema import create_user_table
 from app_model.session import init_session, log_in, log_out
 from app_model.users import get_user, login_user, register_user
+from pathlib import Path
+from app_model.records import load_csv
 
 st.set_page_config(page_title="QUAKEtracker", layout="centered")
 init_session()
 
 conn = connect_database()
 create_user_table(conn)
+
+# Load earthquake data if the records table does not exist
+cur = conn.cursor()
+cur.execute(
+    "SELECT name FROM sqlite_master WHERE type='table' AND name='records'"
+)
+
+if cur.fetchone() is None:
+    csv_file = Path(__file__).parent / "DATA" / "raw.csv"
+
+    if csv_file.exists():
+        load_csv(conn, csv_file)
 
 st.title("QUAKEtracker")
 st.write("Explore earthquake data, analyse activity and discover insights using our data dashboard.")
