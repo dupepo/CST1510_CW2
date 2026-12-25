@@ -1,4 +1,3 @@
-````
 # <QUAKEtracker>
 
 <QUAKEtracker is an earthquake monitoring dashboard that displays recorded earthquake events. It allows users to view each earthquake's magnitude, location, time and type.>
